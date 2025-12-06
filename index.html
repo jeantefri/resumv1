@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modelos Honda Motos Perú</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background: #f8f8f8; color: #333; }
+    header { background: #fff; padding: 20px; border-bottom: 1px solid #ddd; }
+    header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 15px; flex-wrap: wrap; }
+    header nav ul li a { text-decoration: none; color: #333; font-weight: bold; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+    .filters { background: #fff; padding: 15px; border: 1px solid #ddd; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .filters label { margin-right: 10px; }
+    .motos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+    .moto-card { background: #fff; border: 1px solid #ddd; border-radius: 5px; overflow: hidden; transition: box-shadow .3s; cursor:pointer; }
+    .moto-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .moto-card img { width: 100%; display: block; }
+    .moto-card .info { padding: 15px; }
+    .moto-card .info h3 { margin: 0 0 10px; font-size: 1.2em; }
+    .moto-card .info p { margin: 5px 0; }
+    .moto-card .info .price { font-weight: bold; color: #e60000; }
+    @media(max-width:600px){ .filters { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div id="loader-bar"></div>
+</div>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Modelos</a></li>
+        <li><a href="#">Post Venta</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Concesionarios</a></li>
+        <li><a href="#">Promociones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="filters">
+      <label>Categoría:
+        <select id="categoria">
+          <option value="">Todas</option>
+          <option value="Ciudad">Ciudad</option>
+          <option value="Scooters">Scooters</option>
+          <option value="Super sport">Super sport</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Competición">Competición</option>
+          <option value="Cuatrimotos">Cuatrimotos</option>
+          <option value="Motokars">Motokars</option>
+          <option value="Custom">Custom</option>
+        </select>
+      </label>
+      <label>Cilindrada:
+        <select id="cilindrada">
+          <option value="">Todas</option>
+          <option value="0-125">Hasta 125 cc</option>
+          <option value="126-200">126-200 cc</option>
+          <option value="201-300">201-300 cc</option>
+          <option value="301+">301 cc o más</option>
+        </select>
+      </label>
+      <button onclick="filtrar()">Filtrar</button>
+    </div>
+
+    <div class="motos-grid" id="motosGrid">
+      <div class="moto-card" data-categoria="Aventura" data-cc="1084">
+        <img src="imagenes/afri.jpg" alt="africa twin">
+        <div class="info">
+          <h3>Africa Twin ADV Sports</h3>
+          <p>Cilindrada: 1084 cc</p>
+          <p class="price">USD 25,090</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Aventura" data-cc="750">
+        <img src="imagenes/tra.jpg" alt="transalp 750">
+        <div class="info">
+          <h3>Transalp 750</h3>
+          <p>Cilindrada: 750 cc</p>
+          <p class="price">USD 12,790</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Competición" data-cc="449.7">
+        <img src="imagenes/CRF.jpg">
+        <div class="info">
+          <h3>CRF450R</h3>
+          <p>Cilindrada: 449.7 cc</p>
+          <p class="price">USD 12,390</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Cuatrimotos" data-cc="420">
+        <img src="imagenes/TRX.jpg">
+        <div class="info">
+          <h3>TRX420</h3>
+          <p>Cilindrada: 420 cc</p>
+          <p class="price">USD 10,459</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Super sport" data-cc="471">
+        <img src="imagenes/CBR500.jpg">
+        <div class="info">
+          <h3>CBR500R 2024</h3>
+          <p>Cilindrada: 471 cc</p>
+          <p class="price">USD 7,990</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Ciudad" data-cc="300">
+        <img src="imagenes/CB300.jpg">
+        <div class="info">
+          <h3>CB300 TWISTER</h3>
+          <p>Cilindrada: 300 cc</p>
+          <p class="price">USD 4,790</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Custom" data-cc="350">
+        <img src="imagenes/CB350.jpg">
+        <div class="info">
+          <h3>CB350</h3>
+          <p>Cilindrada: 350 cc</p>
+          <p class="price">USD 4,190</p>
+        </div>
+      </div>
+
+      <div class="moto-card" data-categoria="Scooters" data-cc="160">
+        <img src="imagenes/PCX.jpg">
+        <div class="info">
+          <h3>PCX160 ABS</h3>
+          <p>Cilindrada: 160 cc</p>
+          <p class="price">USD 3,950</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INICIO DEL MODAL DE DETALLE DE MOTO -->
+  <div id="modalMoto" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:#fff; padding:20px; border-radius:5px; max-width:500px; position:relative;">
+      <span id="cerrarModal" style="position:absolute; top:10px; right:15px; cursor:pointer; font-weight:bold;">X</span>
+      <img id="modalImg" src="" style="width:100%; margin-bottom:15px;"/>
+      <h2 id="modalNombre"></h2>
+      <p id="modalCilindrada"></p>
+      <p id="modalDetalles"></p>
+      <p id="modalPrecio" style="font-weight:bold; color:#e60000;"></p>
+      <button onclick="agregarAlCarrito()" style="padding:10px 15px; cursor:pointer;">Agregar al carrito</button>
+    </div>
+  </div>
+  <!-- FIN DEL MODAL -->
+
+  <!-- INICIO DEL CARRITO -->
+  <div id="carrito" style="position:fixed; top:10px; right:10px; background:#fff; border:1px solid #ddd; padding:10px; width:250px; z-index:1000;">
+    <h3>Carrito</h3>
+    <ul id="listaCarrito"></ul>
+    <p id="total">Total: USD 0</p>
+  </div>
+  <!-- FIN DEL CARRITO -->
+
+  <script>
+    // Filtros existentes (mantengo tu código original)
+    function filtrar() {
+      const cat = document.getElementById('categoria').value;
+      const ccSel = document.getElementById('cilindrada').value;
+      const cards = document.querySelectorAll('.moto-card');
+      cards.forEach(card => {
+        let show = true;
+        if(cat && card.getAttribute('data-categoria') !== cat) show = false;
+        if(ccSel){
+          const cc = parseFloat(card.getAttribute('data-cc'));
+          if(ccSel === '0-125' && cc>125) show=false;
+          if(ccSel === '126-200' && (cc<126 || cc>200)) show=false;
+          if(ccSel === '201-300' && (cc<201 || cc>300)) show=false;
+          if(ccSel === '301+' && cc<301) show=false;
+        }
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    // Modal de detalles
+    const modal = document.getElementById('modalMoto');
+    const cerrarModal = document.getElementById('cerrarModal');
+
+    document.querySelectorAll('.moto-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalImg').src = card.querySelector('img').src;
+        document.getElementById('modalNombre').textContent = card.querySelector('h3').textContent;
+        document.getElementById('modalCilindrada').textContent = card.querySelector('p').textContent;
+        document.getElementById('modalDetalles').textContent = "Características: Motor potente, diseño moderno, ideal para tu categoría.";
+        document.getElementById('modalPrecio').textContent = card.querySelector('.price').textContent;
+        modal.style.display = 'flex';
+      });
+    });
+
+    cerrarModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    // Carrito de compras
+    let carrito = [];
+    function agregarAlCarrito() {
+      const nombre = document.getElementById('modalNombre').textContent;
+      const precio = parseFloat(document.getElementById('modalPrecio').textContent.replace('USD ','').replace(',',''));
+      carrito.push({nombre, precio});
+      actualizarCarrito();
+      modal.style.display = 'none';
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('listaCarrito');
+      lista.innerHTML = '';
+      let total = 0;
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.nombre + " - USD " + item.precio.toLocaleString();
+        lista.appendChild(li);
+        total += item.precio;
+      });
+      document.getElementById('total').textContent = "Total: USD " + total.toLocaleString();
+    }
+  </script>
+
+<script>
+  // Datos detallados de cada moto
+  const detallesMotos = {
+    "Africa Twin ADV Sports": {
+      ficha: {
+        Motor: "1084 cc, bicilíndrico en paralelo",
+        Potencia: "101 hp",
+        Transmision: "Manual 6 velocidades",
+        Frenos: "ABS delantero y trasero",
+        Peso: "226 kg"
+      },
+      descripcion: "Ideal para aventuras y viajes largos, con gran confort y potencia."
+    },
+    "Transalp 750": {
+      ficha: {
+        Motor: "750 cc, bicilíndrico",
+        Potencia: "57 hp",
+        Transmision: "Manual 6 velocidades",
+        Frenos: "ABS",
+        Peso: "223 kg"
+      },
+      descripcion: "Moto versátil para touring y ciudad, cómoda y confiable."
+    },
+    "CRF450R": {
+      ficha: {
+        Motor: "449.7 cc, monocilíndrico 4T",
+        Potencia: "53 hp",
+        Transmision: "Manual 5 velocidades",
+        Frenos: "Disco delantero y trasero",
+        Peso: "109 kg"
+      },
+      descripcion: "Diseñada para competición, ligera y potente."
+    },
+    "TRX420": {
+      ficha: {
+        Motor: "420 cc, 4T",
+        Potencia: "31 hp",
+        Transmision: "Automática",
+        Frenos: "Disco delantero y trasero",
+        Peso: "335 kg"
+      },
+      descripcion: "Cuatrimoto robusta, ideal para terrenos difíciles."
+    },
+    "CBR500R 2024": {
+      ficha: {
+        Motor: "471 cc, bicilíndrico",
+        Potencia: "47 hp",
+        Transmision: "Manual 6 velocidades",
+        Frenos: "ABS delantero y trasero",
+        Peso: "192 kg"
+      },
+      descripcion: "Moto deportiva para ciudad y carretera, confiable y elegante."
+    },
+    "CB300 TWISTER": {
+      ficha: {
+        Motor: "300 cc, monocilíndrico",
+        Potencia: "30 hp",
+        Transmision: "Manual 6 velocidades",
+        Frenos: "Disco delantero y trasero",
+        Peso: "153 kg"
+      },
+      descripcion: "Perfecta para ciudad, ágil y económica."
+    },
+    "CB350": {
+      ficha: {
+        Motor: "350 cc, monocilíndrico",
+        Potencia: "21 hp",
+        Transmision: "Manual 5 velocidades",
+        Frenos: "ABS",
+        Peso: "181 kg"
+      },
+      descripcion: "Estilo clásico y confortable para viajes urbanos."
+    },
+    "PCX160 ABS": {
+      ficha: {
+        Motor: "160 cc, monocilíndrico",
+        Potencia: "15 hp",
+        Transmision: "Automática",
+        Frenos: "ABS delantero",
+        Peso: "131 kg"
+      },
+      descripcion: "Scooter ideal para la ciudad, económica y práctica."
+    }
+  };
+
+  // Extender funcionalidad del modal sin tocar tu código existente
+  document.querySelectorAll('.moto-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const nombreMoto = card.querySelector('h3').textContent;
+      const datos = detallesMotos[nombreMoto];
+
+      if(datos) {
+        // Mostrar descripción
+        document.getElementById('modalDetalles').innerHTML = `<strong>Descripción:</strong> ${datos.descripcion}`;
+
+        // Crear ficha técnica
+        let fichaHTML = "<strong>Ficha Técnica:</strong><ul>";
+        for (const key in datos.ficha) {
+          fichaHTML += `<li>${key}: ${datos.ficha[key]}</li>`;
+        }
+        fichaHTML += "</ul>";
+        document.getElementById('modalDetalles').innerHTML += fichaHTML;
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>
+
+<style>
+  /* Animaciones para el modal */
+  #modalMoto {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+  }
+  #modalMoto.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Botón de cierre con efecto hover */
+  #cerrarModal:hover {
+    color: red;
+    transform: rotate(90deg);
+    transition: all 0.3s ease;
+  }
+</style>
+
+<script>
+  // Animaciones al abrir/cerrar modal sin tocar tu código original
+  const modalAnim = document.getElementById('modalMoto');
+  const cerrarModalAnim = document.getElementById('cerrarModal');
+
+  document.querySelectorAll('.moto-card').forEach(card => {
+    card.addEventListener('click', () => {
+      // Aplico clase 'show' para animación
+      modalAnim.classList.add('show');
+    });
+  });
+
+  cerrarModalAnim.addEventListener('click', () => {
+    // Quitar clase con animación suave
+    modalAnim.classList.remove('show');
+    // Esperar un poco antes de ocultar para que se vea la transición
+    setTimeout(() => {
+      modalAnim.style.display = 'none';
+    }, 300);
+  });
+
+  // Aseguramos que cuando se abre el modal, esté visible antes de animar
+  document.querySelectorAll('.moto-card').forEach(card => {
+    card.addEventListener('click', () => {
+      modalAnim.style.display = 'flex';
+    });
+  });
+</script>
+
+<script>
+  // Animación de aparición de las tarjetas
+  window.addEventListener('load', () => {
+    const cards = document.querySelectorAll('.moto-card');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('show');
+      }, index * 150); // Aparición escalonada, 150ms entre cada tarjeta
+    });
+  });
+</script>
+
+<script>
+  // Espera a que la página cargue
+  window.addEventListener('load', function() {
+    const loader = document.getElementById('loader');
+    const loaderBar = document.getElementById('loader-bar');
+    let width = 0;
+
+    // Animación de la barra
+    const interval = setInterval(() => {
+      if (width >= 100) {
+        clearInterval(interval);
+        // Oculta el loader después de llenar la barra
+        loader.style.display = 'none';
+      } else {
+        width += 1; // Incremento del 1%
+        loaderBar.style.width = width + '%';
+      }
+    }, 10); // Velocidad de la animación
+  });
+</script>
+
+</body>
+</html>
